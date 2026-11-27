@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "905448617398",
+    "project_id": "vatinvoice-926f7",
+    "storage_bucket": "vatinvoice-926f7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:905448617398:android:eacaccb4f15abc59cc7d17",
+        "android_client_info": {
+          "package_name": "com.example.vat_invoice_application"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBiQYQZqkMtypviRvGyWEnWv0PbhzvptZE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
