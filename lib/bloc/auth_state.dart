@@ -13,17 +13,23 @@ class AuthLoading extends AuthState {}
 class AuthFailed extends AuthState {
   final String message;
 
-  AuthFailed({required this.message});
+  const AuthFailed({required this.message});
 
   @override
   List<Object> get props => [message];
 }
-  
+
 class AuthAuthenticated extends AuthState {
   final String userId;
 
-  AuthAuthenticated({required this.userId});
+  const AuthAuthenticated({required this.userId});
 
   @override
   List<Object> get props => [userId];
+}
+class AuthUnauthenticated extends AuthState {
+  final String message;
+  const AuthUnauthenticated({this.message = 'User is not authenticated'});
+  @override
+  List<Object> get props => [message];
 }

@@ -26,5 +26,22 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         emit(AuthFailed(message: e.toString()));
       }
     });
+    on<LogoutRequested>((event, emit) async {
+      emit(AuthUnauthenticated());
+      try {
+        await _auth.signOut();
+        emit(AuthInitial());
+      } catch (e) {
+        emit(AuthFailed(message: e.toString()));
+      }
+    });
+    on<CheckAuthStatus>((event, emit) async {
+      final user = _auth.currentUser;
+      if (user != null) {
+        emit(AuthAuthenticated(userId: user.uid));
+      } else {
+        emit(AuthUnauthenticated());
+      }
+    });
   }
 }
