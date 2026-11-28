@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vat_invoice_application/bloc/auth_bloc.dart';
-import 'package:vat_invoice_application/models/LoginScreen.dart';
+import 'package:vat_invoice_application/screens/Login_screen.dart';
 import 'firebase_options.dart';
 
 void main()async {
@@ -25,10 +25,9 @@ class MainApp extends StatelessWidget {
         ),
       ],
       child:
-    const MaterialApp(
+     MaterialApp(
       title: 'VAT Invoice Application',
       debugShowCheckedModeBanner: false,
-      home: Loginscreen(),
-    );
+      home: Loginscreen(),  ));
   }
 }

@@ -1,7 +1,7 @@
 
 import 'dart:ui';
 
-class MyColor {
+class addColor {
   static const Color backgroundcolor = Color(0xFFFF4F8FC);
   static const Color text = Color(0xFF0B2341);
   static const Color card = Color(0xFFFFFFFF);
