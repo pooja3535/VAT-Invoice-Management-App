@@ -5,10 +5,11 @@ import 'package:vat_invoice_application/screens/home_screen.dart';
 
 import 'package:vat_invoice_application/bloc/auth_bloc.dart';
 import 'package:vat_invoice_application/bloc/auth_state.dart';
-import 'package:vat_invoice_application/screens/Login_screen.dart';
+import 'package:vat_invoice_application/screens/login_screen.dart';
 import 'package:vat_invoice_application/services/api.dart';
 import 'package:vat_invoice_application/supply/supply_bloc.dart';
 import 'package:vat_invoice_application/supply/supply_event.dart';
+import 'package:vat_invoice_application/utils/colors.dart';
 
 import 'firebase_options.dart';
 
@@ -53,9 +54,11 @@ class AuthenticatedScreen extends StatelessWidget {
         } else if (state is AuthInitial) {
           return const Loginscreen();
         } else {
-          return const Loginscreen();
-        }
-      },
+           return const Scaffold(
+            body: Center(
+              child: CircularProgressIndicator(color:addColor.primary)));
+      }
+      }
     );
   }
 }

@@ -31,20 +31,29 @@ class _LoginscreenState extends State<Loginscreen> {
     return Scaffold(
       backgroundColor: addColor.backgroundcolor,
       body: BlocConsumer<AuthBloc, AuthState>(
-        listener: (context, state) {
-          if (state is AuthAuthenticated) {
-            Navigator.pushReplacementNamed(context, '/home');
-          } else if (state is AuthFailed) {
-            ScaffoldMessenger.of(context)
-                .showSnackBar(SnackBar(content: Text(state.message)));
-          }
-        },
+       listener: (context, state) {
+  if (state is AuthAuthenticated) {
+    Navigator.pushReplacementNamed(context, '/home');
+  } else if (state is AuthFailed) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          state.message,
+          style: const TextStyle(color: Colors.white),
+        ),
+        backgroundColor: Colors.red,
+        duration: const Duration(seconds: 3),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+},
         builder: (context, state) {
           final isLoading = state is AuthLoading;
 
-          if (state is AuthLoading) {
-            return const Center(child: CircularProgressIndicator());
-          }
+          //if (state is AuthLoading) {
+            //return const Center(child: CircularProgressIndicator());
+         // }
           return SafeArea(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(
@@ -63,10 +72,21 @@ class _LoginscreenState extends State<Loginscreen> {
                         child: Icon(
                           Icons.account_circle,
                           size: 150,
+                          color: addColor.primary,
                         ),
                       ),
                     ),
-                    const Text('Login Screen', style: TextStyle(fontSize: 24)),
+                    const Center(
+                      child: Text(
+                        'VAT Invoice Management',
+                        style: TextStyle(
+                          fontSize: 24,
+                          color: addColor.text,
+                          fontWeight: FontWeight.bold,
+                          
+                        ),
+                      ),
+                    ),
                     const SizedBox(height: 20),
                     const Text(
                       'Email',
@@ -137,9 +157,8 @@ class _LoginscreenState extends State<Loginscreen> {
                         return null;
                       },
                     ),
-                    SizedBox(height: 20),
+                    SizedBox(height: 35),
                     ElevatedButton(
-                      
                       style: ElevatedButton.styleFrom(
                         fixedSize: Size(MediaQuery.of(context).size.width, 50),
                         backgroundColor: addColor.primary,
@@ -162,14 +181,14 @@ class _LoginscreenState extends State<Loginscreen> {
                             }, 
                       child: isLoading
                           ? const CircularProgressIndicator(
-                              color: addColor.primary,
+                              color: addColor.darkPrimary,
                             )
                           : const Text(
                               'LOGIN',
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
-                                color: addColor.text,
+                                color: addColor.border,
                               ),
                             ),
                     ),

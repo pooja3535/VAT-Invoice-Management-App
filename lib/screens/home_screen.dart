@@ -24,7 +24,13 @@ class HomeScreen extends StatelessWidget {
       totalAmount += (inv['grandTotal'] as double? ?? 0);
     }
 
-    return Scaffold(
+    return BlocListener<AuthBloc, AuthState>(
+  listener: (context, state) {
+    if (state is AuthUnauthenticated) {
+      Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
+    }
+  },
+  child: Scaffold(
       backgroundColor: addColor.backgroundcolor,
       appBar: AppBar(
         title: const Text(
@@ -242,7 +248,7 @@ class HomeScreen extends StatelessWidget {
         },
         child: const Icon(Icons.add, color: addColor.text),
       ),
-    );
+    ));
   }
 
   Widget _statCard({
@@ -284,7 +290,7 @@ class HomeScreen extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: ListTile(
         leading: CircleAvatar(
-          backgroundColor: addColor.primary.withOpacity(0.1),
+          backgroundColor: addColor.primary,
           child: Icon(icon, color: addColor.primary),
         ),
         title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),

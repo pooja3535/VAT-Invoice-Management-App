@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 abstract class AuthEvent extends Equatable {
+  const AuthEvent();
   @override
   List<Object> get props => [];
 }
@@ -8,12 +9,26 @@ abstract class AuthEvent extends Equatable {
 class LoginRequested extends AuthEvent {
   final String email;
   final String password;
-
- LoginRequested(this.email, this.password);
-  
+  const LoginRequested(this.email, this.password);
   @override
   List<Object> get props => [email, password];
 }
-class LogoutRequested extends AuthEvent {}
 
-class CheckAuthStatus extends AuthEvent {}
+class LogoutRequested extends AuthEvent {
+  const LogoutRequested();
+}
+
+class CheckAuthStatus extends AuthEvent {
+  const CheckAuthStatus();
+}
+
+class FirebaseUserChanged extends AuthEvent {
+  final String uid;
+  const FirebaseUserChanged(this.uid);
+  @override
+  List<Object> get props => [uid];
+}
+
+class FirebaseUserLoggedOut extends AuthEvent {
+  const FirebaseUserLoggedOut();
+}

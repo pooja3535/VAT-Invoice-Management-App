@@ -13,6 +13,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
   final itemController = TextEditingController(text: 'Product 1');
   final qtyController = TextEditingController(text: '1');
   final priceController = TextEditingController(text: '1000');
+  final _dateController = TextEditingController(text: '');
 
   double vatPercent = 18; // VAT
   double subTotal = 1000;
@@ -30,12 +31,32 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
       grandTotal = sub + vat;
     });
   }
+Future<void> _pickDate(BuildContext context) async {
+  final DateTime? picked = await showDatePicker(
+    context: context,
+    initialDate: DateTime.now(),
+    firstDate: DateTime(2000),
+    lastDate: DateTime(2100),
+  );
+  if (picked != null) {
+    _dateController.text = '${picked.day.toString().padLeft(2, '0')}-${picked.month.toString().padLeft(2, '0')}-${picked.year}';
+  }
+}
 
   @override
   void initState() {
     super.initState();
     qtyController.addListener(calculate);
     priceController.addListener(calculate);
+  }
+  @override
+  void dispose() {
+    supplierController.dispose();
+    itemController.dispose();
+    qtyController.dispose();
+    priceController.dispose();
+    _dateController.dispose();
+    super.dispose();
   }
 
   @override
@@ -60,7 +81,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
             _textField(supplierController, 'e.g. ABC Traders'),
             const SizedBox(height: 16),
 
-            // Invoice No + Date Row
+            
             Row(
               children: [
                 Expanded(
@@ -74,13 +95,24 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _label('Date'),
-                      _textField(TextEditingController(text: '28-11-2026'), '28-11-2026'),
-                    ],
-                  ),
+                  child:Column(
+  crossAxisAlignment: CrossAxisAlignment.start,
+  children: [
+    _label('Date'),
+    TextFormField(
+      controller: _dateController,
+      readOnly: true, 
+      onTap: () => _pickDate(context),
+      decoration: InputDecoration(
+        hintText: '28-11-2026',
+        suffixIcon: const Icon(Icons.calendar_today),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+      ),
+    ),
+  ],
+),
                 ),
               ],
             ),
