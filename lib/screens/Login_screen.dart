@@ -25,35 +25,34 @@ class _LoginscreenState extends State<Loginscreen> {
     super.dispose();
   }
 
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: addColor.backgroundcolor,
       body: BlocConsumer<AuthBloc, AuthState>(
-       listener: (context, state) {
-  if (state is AuthAuthenticated) {
-    Navigator.pushReplacementNamed(context, '/home');
-  } else if (state is AuthFailed) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          state.message,
-          style: const TextStyle(color: Colors.white),
-        ),
-        backgroundColor: Colors.red,
-        duration: const Duration(seconds: 3),
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
-  }
-},
+        listener: (context, state) {
+          if (state is AuthAuthenticated) {
+            Navigator.pushReplacementNamed(context, '/home');
+          } else if (state is AuthFailed) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  state.message,
+                  style: const TextStyle(color: Colors.white),
+                ),
+                backgroundColor: Colors.red,
+                duration: const Duration(seconds: 3),
+                behavior: SnackBarBehavior.floating,
+              ),
+            );
+          }
+        },
         builder: (context, state) {
           final isLoading = state is AuthLoading;
 
           //if (state is AuthLoading) {
-            //return const Center(child: CircularProgressIndicator());
-         // }
+          //return const Center(child: CircularProgressIndicator());
+          // }
           return SafeArea(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(
@@ -83,7 +82,6 @@ class _LoginscreenState extends State<Loginscreen> {
                           fontSize: 24,
                           color: addColor.text,
                           fontWeight: FontWeight.bold,
-                          
                         ),
                       ),
                     ),
@@ -164,7 +162,6 @@ class _LoginscreenState extends State<Loginscreen> {
                         backgroundColor: addColor.primary,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
-
                         ),
                       ),
                       onPressed: isLoading
@@ -178,7 +175,7 @@ class _LoginscreenState extends State<Loginscreen> {
                                   ),
                                 );
                               }
-                            }, 
+                            },
                       child: isLoading
                           ? const CircularProgressIndicator(
                               color: addColor.darkPrimary,
@@ -192,6 +189,7 @@ class _LoginscreenState extends State<Loginscreen> {
                               ),
                             ),
                     ),
+
                     const SizedBox(height: 20),
                   ],
                 ),

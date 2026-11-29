@@ -52,7 +52,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     emit(AuthUnauthenticated());
   } catch (e) {
     emit(AuthFailed(message: 'You entered wrong credentials.'));
-    emit(AuthUnauthenticated());
+    //emit(AuthUnauthenticated());
   }
 });
 

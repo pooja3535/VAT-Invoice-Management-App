@@ -11,6 +11,7 @@ class SupplierBloc extends Bloc<SupplierEvent, SupplierState> {
       try {
         final suppliers = await apiService.fetchSuppliers();
         if (suppliers.isEmpty) {
+          
           emit(SupplierError('No suppliers found'));
         } else {
           emit(SupplierLoaded(suppliers));

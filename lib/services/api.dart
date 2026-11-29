@@ -13,7 +13,9 @@ class ApiService {
 
       if (response.statusCode == 200) {
         final Map<String, dynamic> data = jsonDecode(response.body);
+            
         final List users = data['users'] ?? [];
+        print('Fetched======================= ${users.length} suppliers from API.');
         return users.map((e) => SupplierModel.fromJson(e)).toList();
       } else {
         throw Exception('Failed to load suppliers: ${response.statusCode}');

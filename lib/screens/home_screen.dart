@@ -33,12 +33,14 @@ class HomeScreen extends StatelessWidget {
   child: Scaffold(
       backgroundColor: addColor.backgroundcolor,
       appBar: AppBar(
-        title: const Text(
-          'Vat Invoice Application',
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            color: addColor.text,
+        title: Center(
+          child: const Text(
+            'Vat Invoice Application',
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: addColor.text,
+            ),
           ),
         ),
         backgroundColor: addColor.backgroundcolor,
